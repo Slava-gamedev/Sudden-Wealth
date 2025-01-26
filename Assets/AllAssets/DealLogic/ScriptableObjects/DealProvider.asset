@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec9708ee7cef7a4e90a3a685c061435, type: 3}
+  m_Name: DealProvider
+  m_EditorClassIdentifier: 
+  _deals:
+  - TextInfo:
+      DealTitle: Need money quickly
+      ShortDescription: Want to take loan money and will give it back with percents
+      LongDescription: Hi, I want to open my cafe and I lack a bit of money to do
+        this so I would like to loan them from you
+      DealAuthor: John the cafe owner
+    FinancialInfo:
+      DownPayment: 10000
+      SecondsToPayment: 60
+      ProfitPercentage: 20
+    WasRead: 0
+  - TextInfo:
+      DealTitle: Invest in local bakery
+      ShortDescription: Looking for funds to expand my bakery, will return profit
+        in time.
+      LongDescription: Hi, I want to grow my bakery and buy new equipment. I need
+        some extra cash and am willing to pay back with profit. Would you like to
+        invest?
+      DealAuthor: Martha the baker
+    FinancialInfo:
+      DownPayment: 15000
+      SecondsToPayment: 120
+      ProfitPercentage: 25
+    WasRead: 0

@@ -1,0 +1,46 @@
+using System;
+
+[Serializable]
+public class DealTextInfo
+{
+    public string DealTitle;
+    public string ShortDescription;
+    public string LongDescription;
+    public string DealAuthor;
+}
+
+[Serializable]
+public class DealFinancialInfo
+{
+    public int DownPayment;
+    public int SecondsToPayment;
+    public int ProfitPercentage;
+}
+
+[Serializable]
+public class Deal
+{
+    public DealTextInfo TextInfo;
+    public DealFinancialInfo FinancialInfo;
+    public bool WasRead;
+
+    public Deal()
+    {
+        
+    }
+
+    public Deal(Deal deal)
+    {
+        this.FinancialInfo = new();
+        this.FinancialInfo.DownPayment = deal.FinancialInfo.DownPayment;
+        this.FinancialInfo.ProfitPercentage = deal.FinancialInfo.ProfitPercentage;
+        this.FinancialInfo.SecondsToPayment = deal.FinancialInfo.SecondsToPayment;
+
+        this.TextInfo = new();
+        this.TextInfo.DealTitle = deal.TextInfo.DealTitle;
+        this.TextInfo.ShortDescription = deal.TextInfo.ShortDescription;
+        this.TextInfo.DealAuthor = deal.TextInfo.DealAuthor;    
+        this.TextInfo.LongDescription = deal.TextInfo.LongDescription;
+        this.WasRead = deal.WasRead;
+    }
+}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68edb98e2c670264ebcfdad7d2056fff, type: 3}
+  m_Name: SectionIconProvider
+  m_EditorClassIdentifier: 
+  _sections:
+  - SectionIcon: {fileID: 21300000, guid: 80c5eb03239c4154eabd7f8904a84c9e, type: 3}
+    SectionType: 0
+  - SectionIcon: {fileID: 21300000, guid: d93f931012a96d24db0a0f38f620c66b, type: 3}
+    SectionType: 2
+  - SectionIcon: {fileID: 21300000, guid: 9fd533c342f98e449bafcb0e9b57aa31, type: 3}
+    SectionType: 1
+  - SectionIcon: {fileID: 21300000, guid: db0094dba70916e41a172541ff90525f, type: 3}
+    SectionType: 3

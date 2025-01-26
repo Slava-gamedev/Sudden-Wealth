@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0faffc2a0167b77479df0df8bde0ebaf, type: 3}
+  m_Name: TemplateViewProvider
+  m_EditorClassIdentifier: 
+  _sections:
+  - SectionPrefab: {fileID: 4390451221422132031, guid: 5866ea2f28f425e4fbba6e6125f9266d, type: 3}
+    SectionType: 0
+  - SectionPrefab: {fileID: 6177205308671771642, guid: 7edbf0165176caf428517212bc2d4194, type: 3}
+    SectionType: 1
+  - SectionPrefab: {fileID: 5360964077010666133, guid: c9499cc7b8df89f4eabffee3b6293e3d, type: 3}
+    SectionType: 2
+  - SectionPrefab: {fileID: 302741195576961552, guid: b0e27b8a02c99964ba892d1642c6019a, type: 3}
+    SectionType: 3
