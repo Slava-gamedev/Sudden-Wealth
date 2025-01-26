@@ -10,16 +10,11 @@ public class StatsPanelFactory : IStatsPanelFactory
 {
     private readonly TemplateViewProvider _templateProvider;
     private readonly DiContainer _diContainer;
-    private readonly IUIManager _uiManager;
-    private readonly IGameManager _gameManager;
 
-    public StatsPanelFactory(DiContainer diContainer, TemplateViewProvider templateProvider,
-        IUIManager uIManager, IGameManager gameManager)
+    public StatsPanelFactory(DiContainer diContainer, TemplateViewProvider templateProvider)
     {
         _diContainer = diContainer;
         _templateProvider = templateProvider;
-        _uiManager = uIManager;
-        _gameManager = gameManager;
     }
 
     public IStatsPanelController CreateStatsPanel(Transform parent)

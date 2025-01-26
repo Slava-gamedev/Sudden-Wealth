@@ -45,6 +45,7 @@ public class EmailSectionPreviewController : IEmailSectionPreviewController
         optionView.Init(deal);
         optionView.SetTitle(deal.TextInfo.DealTitle);
         optionView.SetShortDescription(deal.TextInfo.ShortDescription);
+        optionView.OnClick += OpenContent;
         _dealOptions.Add(optionView);
     }
 
@@ -94,13 +95,9 @@ public class EmailSectionPreviewController : IEmailSectionPreviewController
 
     private void SubscribeToEvents()
     {
-        for (int i = 0; i < _dealOptions.Count; i++)
-        {
-            _dealOptions[i].OnClick += OpenContent;
-        }
         _view.OnExitClick += OnExitButtonClick;
 
-        _gameManager.GameTimer.OnTimeChanged += UpdateTimeText;
+        _gameManager.GameTimer.OnTimeChanged += UpdateTimePreviewText;
     }
 
     private void UnsubscribeFromEvents()
@@ -110,7 +107,7 @@ public class EmailSectionPreviewController : IEmailSectionPreviewController
             _dealOptions[i].OnClick -= OpenContent;
         }
         _view.OnExitClick -= OnExitButtonClick;
-        _gameManager.GameTimer.OnTimeChanged -= UpdateTimeText;
+        _gameManager.GameTimer.OnTimeChanged -= UpdateTimePreviewText;
     }
 
     private void OnExitButtonClick()
@@ -134,7 +131,7 @@ public class EmailSectionPreviewController : IEmailSectionPreviewController
         UnsubscribeFromEvents();
     }
 
-    private void UpdateTimeText(int minutes, int seconds)
+    private void UpdateTimePreviewText(int minutes, int seconds)
     {
         string formattedTime = string.Format("{0:D2}:{1:D2}", minutes, seconds);
         _view.SetTimeText(formattedTime);

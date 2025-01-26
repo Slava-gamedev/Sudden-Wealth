@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public interface IStatsPanelController
@@ -17,19 +18,24 @@ public class StatsPanelController : IStatsPanelController
     public void Init(IStatsView view)
     {
         _statsView = view;
-        _gameManager.OnMoneyChange += UpdateMoneyText;
-        _gameManager.GameTimer.OnTimeChanged += UpdateTimeText;
+        TimeSpan timer = _gameManager.GameTimer.LeftoverTime;
+
+        UpdateMoneyStatsText(_gameManager.CurrentMoney);
+        UpdateTimeStatsText(timer.Minutes, timer.Seconds);
+
+        _gameManager.OnMoneyChange += UpdateMoneyStatsText;
+        _gameManager.GameTimer.OnTimeChanged += UpdateTimeStatsText;
     }
 
-    public void UpdateMoneyText(int currentMoney)
+    private void UpdateMoneyStatsText(int currentMoney)
     {
         string moneyText = currentMoney.ToString() +"$/" + _gameManager.MoneyGoal + "$";
         _statsView.SetMoneyText(moneyText);
     }
 
-    public void UpdateTimeText(int minutes, int seconds)
+    private void UpdateTimeStatsText(int minutes, int seconds)
     {
         string timeText = string.Format("{0:D2}:{1:D2}", minutes, seconds);
-        _statsView.SetMoneyText(timeText);
+        _statsView.SetTimerText(timeText);
     }
 }

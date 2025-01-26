@@ -14,11 +14,13 @@ public class Starter : MonoBehaviour
 
     [Inject]
     private void Construct(ISectionPanelFactory sectionPanelFactory,
-        IUIManager uiManager, IGameManager gameManager)
+        IUIManager uiManager, IGameManager gameManager,
+        IStatsPanelFactory statsPanelFactory)
     {
         _sectionFactory = sectionPanelFactory;
         _uiManager = uiManager;
         _gameManager = gameManager;
+        _statsPanelFactory = statsPanelFactory;
     }
 
     void Start()

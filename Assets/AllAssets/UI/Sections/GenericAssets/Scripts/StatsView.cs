@@ -7,7 +7,7 @@ public interface IStatsView
     public void SetTimerText(string timeText);
 }
 
-public class StatsView : MonoBehaviour
+public class StatsView : MonoBehaviour, IStatsView
 {
     [SerializeField]
     private TMP_Text _timeText;
