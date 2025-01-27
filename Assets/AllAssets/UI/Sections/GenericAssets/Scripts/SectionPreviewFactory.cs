@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.U2D;
 using Zenject;
 
 public interface ISectionPreviewFactory
 {
-    public IEmailSectionPreviewController CreateEmailSectionPreview(EmailSectionModel model);
+    public IEmailSectionPreviewController CreateEmailSectionPreview(BaseSectionModel model);
 }
 
 public class SectionPreviewFactory : ISectionPreviewFactory
@@ -26,12 +27,24 @@ public class SectionPreviewFactory : ISectionPreviewFactory
         _gameManager = gameManager;
     }
 
-    public IEmailSectionPreviewController CreateEmailSectionPreview(EmailSectionModel model)
+    public IEmailSectionPreviewController CreateEmailSectionPreview(BaseSectionModel model)
     {
         GameObject prefab = _templateProvider.GetTemplatePrefab(TemplateType.SectionPreview);
         GameObject spawnedSectionPreview = GameObject.Instantiate(prefab, _uiManager.CanvasTransform);
         ISectionPreviewView view = spawnedSectionPreview.GetComponent<ISectionPreviewView>();
-        Sprite sprite = _iconProvider.GetSectionIcon(SectionType.Email);
+
+        view = SetupView(view, SectionType.Email);
+
+        _uiManager.OpenNewView(view);
+
+        IEmailSectionPreviewController controller = _diContainer.Resolve<IEmailSectionPreviewController>();
+        controller.Init(view, model);
+        return controller;
+    }
+
+    private ISectionPreviewView SetupView(ISectionPreviewView view, SectionType type)
+    {
+        Sprite sprite = _iconProvider.GetSectionIcon(type);
 
         TimeSpan timer = _gameManager.GameTimer.LeftoverTime;
         string formattedTime = string.Format("{0:D2}:{1:D2}", timer.Minutes, timer.Seconds);
@@ -39,10 +52,6 @@ public class SectionPreviewFactory : ISectionPreviewFactory
         view.SetMoneyText(_gameManager.CurrentMoney.ToString() + "$");
         view.SetTimeText(formattedTime);
 
-        _uiManager.OpenNewView(view);
-
-        IEmailSectionPreviewController controller = _diContainer.Resolve<IEmailSectionPreviewController>();
-        controller.Init(view, model);
-        return controller;
+        return view;
     }
 }

@@ -1,6 +1,6 @@
 public interface IEmailSectionController
 {
-    public void Init(ISectionView view, EmailSectionModel model);
+    public void Init(ISectionView view, BaseSectionModel model);
 }
 
 public class EmailSectionController : IEmailSectionController
@@ -9,7 +9,7 @@ public class EmailSectionController : IEmailSectionController
     private readonly IDealGenerator _dealGenerator;
 
     private ISectionView _view;
-    private EmailSectionModel _model;
+    private BaseSectionModel _model;
 
     public EmailSectionController(ISectionPreviewFactory sectionPreviewFactory,
         IDealGenerator dealGenerator)
@@ -18,7 +18,7 @@ public class EmailSectionController : IEmailSectionController
         _dealGenerator = dealGenerator;
     }
 
-    public void Init(ISectionView view, EmailSectionModel model)
+    public void Init(ISectionView view, BaseSectionModel model)
     {
         _view = view;
         _model = model;
@@ -36,7 +36,5 @@ public class EmailSectionController : IEmailSectionController
     public void OnButtonClick()
     {
         IEmailSectionPreviewController emailPreview = _sectionPreviewFactory.CreateEmailSectionPreview(_model);
-        _dealGenerator.OnDealGenerated -= emailPreview.AddDealOption;
-        _dealGenerator.OnDealGenerated += emailPreview.AddDealOption;
     }
 }

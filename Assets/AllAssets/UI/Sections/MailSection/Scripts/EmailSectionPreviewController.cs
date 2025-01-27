@@ -1,71 +1,29 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public interface IEmailSectionPreviewController
+public interface IEmailSectionPreviewController : IBaseSectionPreviwController
 {
-    public void Init(ISectionPreviewView view, EmailSectionModel model);
-    public void AddDealOption(Deal deal);
 }
 
-public class EmailSectionPreviewController : IEmailSectionPreviewController
+public class EmailSectionPreviewController : BaseSectionPreviewController , IEmailSectionPreviewController
 {
-    private readonly IDealOptionFactory _dealOptionFactory;
-    private readonly IUIManager _uiManager;
-    private readonly ISectionContentFactory _contentFactory;
-    private readonly IGameManager _gameManager;
-    private ISectionPreviewView _view;
-    private EmailSectionModel _model;
-    private List<DealOptionView> _dealOptions;
+    private readonly IDealGenerator _dealGenerator;
     private EmailContent _currentContent;
 
     public EmailSectionPreviewController(IUIManager uIManager, ISectionContentFactory contentFactory,
-        IDealOptionFactory dealOptionFactory, IGameManager gameManager)
+        IDealOptionFactory dealOptionFactory, IGameManager gameManager, IDealGenerator dealGenerator)
+        : base (uIManager, contentFactory, dealOptionFactory, gameManager)
     {
-        _uiManager = uIManager;
-        _contentFactory = contentFactory;
-        _dealOptionFactory = dealOptionFactory;
-        _gameManager = gameManager;
+        _dealGenerator = dealGenerator;
     }
 
-    public void Init(ISectionPreviewView view, EmailSectionModel model)
-    {
-        _view = view;
-        _model = model;
 
-        _dealOptions = new List<DealOptionView>();
-        CreateDealOptions();
-        SubscribeToEvents();
-    }
-
-    public void AddDealOption(Deal deal)
-    {
-        Transform optionsParent = _view.GetOptionsParent();
-
-        DealOptionView optionView = _dealOptionFactory.CreateDealOption(optionsParent);
-        optionView.Init(deal);
-        optionView.SetTitle(deal.TextInfo.DealTitle);
-        optionView.SetShortDescription(deal.TextInfo.ShortDescription);
-        optionView.OnClick += OpenContent;
-        _dealOptions.Add(optionView);
-    }
-
-    private void CreateDealOptions()
-    {
-        List<Deal> availableDeals = _model.AvailableDeals;
-
-        for (int i = 0; i < availableDeals.Count; i++)
-        {
-            AddDealOption(availableDeals[i]);
-        }
-    }
-
-    private void OpenContent(Deal deal, DealOptionView optionView)
+    protected override void OpenContent(Deal deal, DealOptionView optionView)
     {
         if (_currentContent == null)
         {
             _currentContent = _contentFactory.CreateEmailContent(_view.GetContentParent());
         }
-
 
         string downpayment = "Downpayment: " + deal.FinancialInfo.DownPayment;
         string profitPercentage = "Profit percent: " + deal.FinancialInfo.ProfitPercentage;
@@ -80,70 +38,54 @@ public class EmailSectionPreviewController : IEmailSectionPreviewController
         _currentContent.SetTimeTillProfitText(timeTillProfit);
         _currentContent.SetAuthorText(author);
 
-        _currentContent.OnAccept += OnAcceptedDeal;
-        _currentContent.OnDecline += OnDeclinedDeal;
+        SubscribeToContentEvents();
     }
 
-    private void CloseContent()
+    
+
+    protected override void SubscribeToEvents()
     {
-        if(_currentContent != null)
-        {
-            _currentContent.OnAccept -= OnAcceptedDeal;
-            _currentContent.OnAccept -= OnAcceptedDeal;
-        }
+        base.SubscribeToEvents();
+        _dealGenerator.OnDealGenerated += AddDealOption;
     }
 
-    private void SubscribeToEvents()
+    protected override void UnsubscribeFromEvents()
     {
-        _view.OnExitClick += OnExitButtonClick;
-
-        _gameManager.GameTimer.OnTimeChanged += UpdateTimePreviewText;
+        base.UnsubscribeFromEvents();
+        _dealGenerator.OnDealGenerated -= AddDealOption;
     }
 
-    private void UnsubscribeFromEvents()
+    protected override void Release()
     {
-        for (int i = 0; i < _dealOptions.Count; i++)
-        {
-            _dealOptions[i].OnClick -= OpenContent;
-        }
-        _view.OnExitClick -= OnExitButtonClick;
-        _gameManager.GameTimer.OnTimeChanged -= UpdateTimePreviewText;
-    }
-
-    private void OnExitButtonClick()
-    {
-        Release();
-        _uiManager.CloseCurrentView();
+        UnsubscribeFromContentEvents();
+        UnsubscribeFromEvents();
     }
 
     private void OnAcceptedDeal()
     {
         Debug.Log("accepted the deal");
     }
+
     private void OnDeclinedDeal()
     {
         Debug.Log("declined the deal");
     }
 
-    private void Release()
+    private void UnsubscribeFromContentEvents()
     {
-        CloseContent();
-        UnsubscribeFromEvents();
-    }
-
-    private void UpdateTimePreviewText(int minutes, int seconds)
-    {
-        string formattedTime = string.Format("{0:D2}:{1:D2}", minutes, seconds);
-        _view.SetTimeText(formattedTime);
-    }
-
-    private void MarkDealAsRead(Deal deal, DealOptionView optionView)
-    {
-        if (!deal.WasRead)
+        if (_currentContent != null)
         {
-            optionView.SetReadTextColor();
-            deal.WasRead = true;
-            _model.RemoveNotification();
+            _currentContent.OnAccept -= OnAcceptedDeal;
+            _currentContent.OnDecline -= OnDeclinedDeal;
+        }
+    }
+
+    private void SubscribeToContentEvents()
+    {
+        if (_currentContent != null)
+        {
+            _currentContent.OnAccept += OnAcceptedDeal;
+            _currentContent.OnDecline += OnDeclinedDeal;
         }
     }
 }

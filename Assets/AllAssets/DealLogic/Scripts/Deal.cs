@@ -7,6 +7,7 @@ public class DealTextInfo
     public string ShortDescription;
     public string LongDescription;
     public string DealAuthor;
+    public string Response;
 }
 
 [Serializable]
@@ -23,6 +24,7 @@ public class Deal
     public DealTextInfo TextInfo;
     public DealFinancialInfo FinancialInfo;
     public bool WasRead;
+    public bool IsScam;
 
     public Deal()
     {
@@ -41,6 +43,8 @@ public class Deal
         this.TextInfo.ShortDescription = deal.TextInfo.ShortDescription;
         this.TextInfo.DealAuthor = deal.TextInfo.DealAuthor;    
         this.TextInfo.LongDescription = deal.TextInfo.LongDescription;
+        this.TextInfo.Response = deal.TextInfo.LongDescription;
         this.WasRead = deal.WasRead;
+        this.IsScam = deal.IsScam;
     }
 }
