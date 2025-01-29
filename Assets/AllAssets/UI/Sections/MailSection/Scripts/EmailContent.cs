@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class EmailContent : MonoBehaviour
+public class EmailContent : MonoBehaviour, IContent
 {
     public event Action OnAccept;
     public event Action OnDecline;

@@ -7,20 +7,19 @@ public class Starter : MonoBehaviour
     private Transform _canvasTransform;
     [SerializeField]
     private Transform _container;
-    private ISectionPanelFactory _sectionFactory;
     private IStatsPanelFactory _statsPanelFactory;
     private IUIManager _uiManager;
     private IGameManager _gameManager;
+    private ISectionManager _sectionManager;
 
     [Inject]
-    private void Construct(ISectionPanelFactory sectionPanelFactory,
-        IUIManager uiManager, IGameManager gameManager,
-        IStatsPanelFactory statsPanelFactory)
+    private void Construct(IUIManager uiManager, IGameManager gameManager,
+        IStatsPanelFactory statsPanelFactory, ISectionManager sectionManager)
     {
-        _sectionFactory = sectionPanelFactory;
         _uiManager = uiManager;
         _gameManager = gameManager;
         _statsPanelFactory = statsPanelFactory;
+        _sectionManager = sectionManager;
     }
 
     void Start()
@@ -33,7 +32,7 @@ public class Starter : MonoBehaviour
         _uiManager.Init(_canvasTransform);
         _gameManager.Init();
         _statsPanelFactory.CreateStatsPanel(_canvasTransform);
-        _sectionFactory.CreateEmailSection(_container);
+        _sectionManager.Init(_container);
     }
     
 }

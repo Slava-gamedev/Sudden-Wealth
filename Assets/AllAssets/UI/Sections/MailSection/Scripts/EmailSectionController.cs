@@ -1,6 +1,5 @@
-public interface IEmailSectionController
+public interface IEmailSectionController : ISectionController
 {
-    public void Init(ISectionView view, BaseSectionModel model);
 }
 
 public class EmailSectionController : IEmailSectionController

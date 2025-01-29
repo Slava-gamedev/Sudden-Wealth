@@ -8,13 +8,18 @@ public interface IEmailSectionPreviewController : IBaseSectionPreviwController
 public class EmailSectionPreviewController : BaseSectionPreviewController , IEmailSectionPreviewController
 {
     private readonly IDealGenerator _dealGenerator;
+    private readonly ISectionManager _sectionManager;
     private EmailContent _currentContent;
+    private DealOptionView _currentOptionView;
+    private Deal _currentDeal;
 
     public EmailSectionPreviewController(IUIManager uIManager, ISectionContentFactory contentFactory,
-        IDealOptionFactory dealOptionFactory, IGameManager gameManager, IDealGenerator dealGenerator)
+        IDealOptionFactory dealOptionFactory, IGameManager gameManager, IDealGenerator dealGenerator,
+        ISectionManager sectionManager)
         : base (uIManager, contentFactory, dealOptionFactory, gameManager)
     {
         _dealGenerator = dealGenerator;
+        _sectionManager = sectionManager;
     }
 
 
@@ -24,6 +29,8 @@ public class EmailSectionPreviewController : BaseSectionPreviewController , IEma
         {
             _currentContent = _contentFactory.CreateEmailContent(_view.GetContentParent());
         }
+        _currentOptionView = optionView;
+        _currentDeal = deal;
 
         string downpayment = "Downpayment: " + deal.FinancialInfo.DownPayment;
         string profitPercentage = "Profit percent: " + deal.FinancialInfo.ProfitPercentage;
@@ -63,12 +70,14 @@ public class EmailSectionPreviewController : BaseSectionPreviewController , IEma
 
     private void OnAcceptedDeal()
     {
-        Debug.Log("accepted the deal");
+        _currentDeal.WasRead = false;
+        _sectionManager.TransferDealToInvestments(_currentDeal);
+        EraseDeal();
     }
 
     private void OnDeclinedDeal()
     {
-        Debug.Log("declined the deal");
+        EraseDeal();
     }
 
     private void UnsubscribeFromContentEvents()
@@ -87,5 +96,12 @@ public class EmailSectionPreviewController : BaseSectionPreviewController , IEma
             _currentContent.OnAccept += OnAcceptedDeal;
             _currentContent.OnDecline += OnDeclinedDeal;
         }
+    }
+
+    private void EraseDeal()
+    {
+        GameObject.Destroy(_currentContent.gameObject);
+        GameObject.Destroy(_currentOptionView.gameObject);
+        _model.RemoveDeal(_currentDeal);
     }
 }

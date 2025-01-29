@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-public class HiringContent : MonoBehaviour
+public class InvestmentsContent : MonoBehaviour, IContent
 {
     [SerializeField]
     private TMP_Text _titleText;
@@ -12,18 +12,23 @@ public class HiringContent : MonoBehaviour
     [SerializeField]
     private TMP_Text _downpaymentText;
     [SerializeField]
-    private TMP_Text _expectedProfitText;
+    private TMP_Text _expectedRevenueText;
     [SerializeField]
     private TMP_Text _remainingTimeText;
+
+    public void Init()
+    {
+
+    }
 
     public void SetDownpaymentText(string downpayment)
     {
         _downpaymentText.text = downpayment;
     }
 
-    public void SetExpectedProfitText(string expectedProfit)
+    public void SetRevenueText(string expectedProfit)
     {
-        _expectedProfitText.text = expectedProfit;
+        _expectedRevenueText.text = expectedProfit;
     }
 
     public void SetRemainingTimeText(string remainingTime)

@@ -36,7 +36,6 @@ public class MainInstaller : MonoInstaller
         Container.Bind<SectionIconProvider>().FromInstance(_sectionIconProvider).AsSingle();
         Container.Bind<DealProvider>().FromInstance(_dealProvider).AsSingle();
         Container.Bind<SectionContentTemplateProvider>().FromInstance(_sectionContentProvider).AsSingle();
-
     }
 
     private void BindControllers()
@@ -44,12 +43,16 @@ public class MainInstaller : MonoInstaller
         Container.Bind<IStatsPanelController>().To<StatsPanelController>().AsTransient();
         Container.Bind<IEmailSectionController>().To<EmailSectionController>().AsTransient();
         Container.Bind<IEmailSectionPreviewController>().To<EmailSectionPreviewController>().AsTransient();
+        Container.Bind<IInvestmentsSectionController>().To<InvestmentsSectionController>().AsTransient();
+        Container.Bind<IInvestmentsSectionPreviewController>().To<InvestmentsSectionPreviewController>().AsTransient();
+
     }
 
     private void BindManagers()
     {
         Container.Bind<IUIManager>().To<UIManager>().AsSingle();
         Container.Bind<IGameManager>().To<GameManager>().AsSingle();
+        Container.Bind<ISectionManager>().To<SectionManager>().AsSingle();
     }
 
     private void BindGenerators()

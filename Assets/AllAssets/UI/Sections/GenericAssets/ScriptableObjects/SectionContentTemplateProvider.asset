@@ -15,3 +15,5 @@ MonoBehaviour:
   _sections:
   - SectionContentTemplate: {fileID: 6286730094352615171, guid: efa8ccecb0ed0494f9d41b96e9c7570c, type: 3}
     SectionType: 0
+  - SectionContentTemplate: {fileID: 6286730094352615171, guid: e7c3d675ad095ed4eb60b7243118ddd7, type: 3}
+    SectionType: 2

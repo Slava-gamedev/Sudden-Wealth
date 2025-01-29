@@ -1,12 +1,11 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.U2D;
 using Zenject;
 
 public interface ISectionPreviewFactory
 {
     public IEmailSectionPreviewController CreateEmailSectionPreview(BaseSectionModel model);
+    public IInvestmentsSectionPreviewController CreateInvestmentsSectionPreview(BaseSectionModel model);
 }
 
 public class SectionPreviewFactory : ISectionPreviewFactory
@@ -29,15 +28,28 @@ public class SectionPreviewFactory : ISectionPreviewFactory
 
     public IEmailSectionPreviewController CreateEmailSectionPreview(BaseSectionModel model)
     {
+        IEmailSectionPreviewController controller = CreateSectionPreviewController<IEmailSectionPreviewController>(model, SectionType.Email);
+        return controller;
+    }
+
+    public IInvestmentsSectionPreviewController CreateInvestmentsSectionPreview(BaseSectionModel model)
+    {
+
+        IInvestmentsSectionPreviewController controller = CreateSectionPreviewController<IInvestmentsSectionPreviewController>(model, SectionType.Investments);
+        return controller;
+    }
+
+    private TPreviewController CreateSectionPreviewController<TPreviewController>(BaseSectionModel model, SectionType type) where TPreviewController : IBaseSectionPreviwController
+    {
         GameObject prefab = _templateProvider.GetTemplatePrefab(TemplateType.SectionPreview);
         GameObject spawnedSectionPreview = GameObject.Instantiate(prefab, _uiManager.CanvasTransform);
         ISectionPreviewView view = spawnedSectionPreview.GetComponent<ISectionPreviewView>();
 
-        view = SetupView(view, SectionType.Email);
+        view = SetupView(view, type);
 
         _uiManager.OpenNewView(view);
 
-        IEmailSectionPreviewController controller = _diContainer.Resolve<IEmailSectionPreviewController>();
+        TPreviewController controller = _diContainer.Resolve<TPreviewController>();
         controller.Init(view, model);
         return controller;
     }

@@ -532,7 +532,7 @@ GameObject:
   - component: {fileID: 310161361563029801}
   - component: {fileID: 7214386190353055639}
   m_Layer: 5
-  m_Name: HiringContent
+  m_Name: InvestmentsContent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -578,7 +578,7 @@ MonoBehaviour:
   _responseText: {fileID: 8816197618138554398}
   _authorText: {fileID: 1341024412199213086}
   _downpaymentText: {fileID: 7661688866100137436}
-  _expectedProfitText: {fileID: 5046397797397465245}
+  _expectedRevenueText: {fileID: 5046397797397465245}
   _remainingTimeText: {fileID: 2657562079240964704}
 --- !u!1 &6864483440357014557
 GameObject:
@@ -866,7 +866,7 @@ GameObject:
   - component: {fileID: 6288485037874885376}
   - component: {fileID: 5046397797397465245}
   m_Layer: 5
-  m_Name: ExpectedProfit
+  m_Name: ExpectedRevenue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -919,7 +919,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Expected Profit
+  m_text: Expected revenue
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
