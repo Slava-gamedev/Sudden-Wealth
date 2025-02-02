@@ -18,6 +18,7 @@ public class MainInstaller : MonoInstaller
         BindManagers();
         BindFactories();
         BindGenerators();
+        BindModels();
     }
 
     #region BindMethods
@@ -58,6 +59,13 @@ public class MainInstaller : MonoInstaller
     private void BindGenerators()
     {
         Container.Bind<IDealGenerator>().To<DealGenerator>().AsSingle();
+
+    }
+
+    private void BindModels()
+    {
+        Container.Bind<EmailSectionModel>().To<EmailSectionModel>().AsTransient();
+        Container.Bind<InvestmentsSectionModel>().To<InvestmentsSectionModel>().AsTransient();
 
     }
     #endregion

@@ -1,6 +1,4 @@
-using UnityEngine;
-
-public interface ISectionController
+public interface ISectionController<TModel> where TModel : BaseSectionModel
 {
-    public void Init(ISectionView view, BaseSectionModel model);
+    public void Init(ISectionView view, TModel model);
 }

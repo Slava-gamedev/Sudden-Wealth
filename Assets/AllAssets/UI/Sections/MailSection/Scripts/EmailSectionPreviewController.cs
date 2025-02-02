@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public interface IEmailSectionPreviewController : IBaseSectionPreviwController
+public interface IEmailSectionPreviewController : IBaseSectionPreviewController
 {
 }
 
-public class EmailSectionPreviewController : BaseSectionPreviewController , IEmailSectionPreviewController
+public class EmailSectionPreviewController : BaseSectionPreviewController<EmailSectionModel> , IEmailSectionPreviewController
 {
     private readonly IDealGenerator _dealGenerator;
     private readonly ISectionManager _sectionManager;
@@ -45,6 +45,7 @@ public class EmailSectionPreviewController : BaseSectionPreviewController , IEma
         _currentContent.SetTimeTillProfitText(timeTillProfit);
         _currentContent.SetAuthorText(author);
 
+        UnsubscribeFromContentEvents();
         SubscribeToContentEvents();
     }
 
@@ -80,7 +81,7 @@ public class EmailSectionPreviewController : BaseSectionPreviewController , IEma
         EraseDeal();
     }
 
-    private void UnsubscribeFromContentEvents()
+    protected override void UnsubscribeFromContentEvents()
     {
         if (_currentContent != null)
         {
@@ -89,7 +90,7 @@ public class EmailSectionPreviewController : BaseSectionPreviewController , IEma
         }
     }
 
-    private void SubscribeToContentEvents()
+    protected override void SubscribeToContentEvents()
     {
         if (_currentContent != null)
         {

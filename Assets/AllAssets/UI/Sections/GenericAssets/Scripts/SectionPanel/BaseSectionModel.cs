@@ -6,18 +6,11 @@ public abstract class BaseSectionModel : ISectionModel
     public event Action<int> OnNotificationCountChanged;
     public int NotificationCount { get; protected set; }
 
-    public List<Deal> Deals {  get; protected set; }
+    public abstract IReadOnlyList<Deal> Deals {  get;}
 
-    public void AddDeal(Deal deal)
-    {
-        Deals.Add(deal);
-        AddNotification();
-    }
+    public abstract void AddDeal(Deal deal);
 
-    public void RemoveDeal(Deal deal)
-    {
-        Deals.Remove(deal);
-    }
+    public abstract void RemoveDeal(Deal deal);
 
     public void AddNotification()
     {

@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public interface IBaseSectionPreviwController
+public interface IBaseSectionPreviewController
 {
     public void Init(ISectionPreviewView view, BaseSectionModel model);
 }
 
-public abstract class BaseSectionPreviewController : IBaseSectionPreviwController
+public abstract class BaseSectionPreviewController<TModel> : IBaseSectionPreviewController
+    where TModel : BaseSectionModel
 {
     protected readonly IDealOptionFactory _dealOptionFactory;
     protected readonly ISectionContentFactory _contentFactory;
@@ -14,7 +15,7 @@ public abstract class BaseSectionPreviewController : IBaseSectionPreviwControlle
     protected readonly IGameManager _gameManager;
 
     protected ISectionPreviewView _view;
-    protected BaseSectionModel _model;
+    protected TModel _model;
     protected List<DealOptionView> _dealOptions;
 
     public BaseSectionPreviewController(IUIManager uIManager, ISectionContentFactory contentFactory,
@@ -26,7 +27,12 @@ public abstract class BaseSectionPreviewController : IBaseSectionPreviwControlle
         _gameManager = gameManager;
     }
 
-    public virtual void Init(ISectionPreviewView view, BaseSectionModel model)
+    public void Init(ISectionPreviewView view, BaseSectionModel model)
+    {
+        ConcreteInit(view, (TModel)model);
+    }
+
+    protected virtual void ConcreteInit(ISectionPreviewView view, TModel model)
     {
         _view = view;
         _model = model;
@@ -39,6 +45,15 @@ public abstract class BaseSectionPreviewController : IBaseSectionPreviwControlle
     protected abstract void Release();
     protected abstract void OpenContent(Deal deal, DealOptionView optionView);
 
+    protected virtual void UnsubscribeFromContentEvents()
+    {
+
+    }
+
+    protected virtual void SubscribeToContentEvents()
+    {
+
+    }
 
     protected virtual void SubscribeToEvents()
     {
@@ -71,11 +86,9 @@ public abstract class BaseSectionPreviewController : IBaseSectionPreviwControlle
 
     protected void CreateDealOptions()
     {
-        List<Deal> availableDeals = _model.Deals;
-
-        for (int i = 0; i < availableDeals.Count; i++)
+        foreach (Deal deal in _model.Deals)
         {
-            AddDealOption(availableDeals[i]);
+            AddDealOption(deal);
         }
     }
 

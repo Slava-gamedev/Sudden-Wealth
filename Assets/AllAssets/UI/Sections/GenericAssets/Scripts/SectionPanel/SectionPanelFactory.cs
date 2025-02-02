@@ -24,21 +24,21 @@ public class SectionPanelFactory : ISectionPanelFactory
 
     public IEmailSectionController CreateEmailSection(Transform parent)
     {
-        IEmailSectionController controller = CreateSection<IEmailSectionController>(parent, SectionType.Email, "Email");
-        return controller;
+        return CreateSection<IEmailSectionController, EmailSectionModel>(parent, SectionType.Email, "Email");
     }
 
     public IInvestmentsSectionController CreateInvestmentsSection(Transform parent)
     {
-        IInvestmentsSectionController controller = CreateSection<IInvestmentsSectionController>(parent, SectionType.Investments, "Investments");
-        return controller;
+        return CreateSection<IInvestmentsSectionController, InvestmentsSectionModel>(parent, SectionType.Investments, "Investments");
     }
 
-    private TSectionController CreateSection<TSectionController>(Transform parent, SectionType type, string sectionName) where TSectionController : ISectionController
+    private TSectionController CreateSection<TSectionController, TModel>(Transform parent, SectionType type, string sectionName)
+        where TModel : BaseSectionModel
+        where TSectionController : ISectionController<TModel>
     {
         GameObject prefab = _templateProvider.GetTemplatePrefab(TemplateType.SectionPanel);
         GameObject spawnedSection = GameObject.Instantiate(prefab, parent);
-        EmailSectionModel model = new EmailSectionModel();
+        TModel model = _diContainer.Resolve<TModel>();
         ISectionView view = spawnedSection.GetComponent<ISectionView>();
         Sprite sprite = _iconProvider.GetSectionIcon(type);
 

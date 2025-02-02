@@ -1,4 +1,4 @@
-public interface IEmailSectionController : ISectionController
+public interface IEmailSectionController : ISectionController<EmailSectionModel>
 {
 }
 
@@ -8,7 +8,7 @@ public class EmailSectionController : IEmailSectionController
     private readonly IDealGenerator _dealGenerator;
 
     private ISectionView _view;
-    private BaseSectionModel _model;
+    private EmailSectionModel _model;
 
     public EmailSectionController(ISectionPreviewFactory sectionPreviewFactory,
         IDealGenerator dealGenerator)
@@ -17,7 +17,7 @@ public class EmailSectionController : IEmailSectionController
         _dealGenerator = dealGenerator;
     }
 
-    public void Init(ISectionView view, BaseSectionModel model)
+    public void Init(ISectionView view, EmailSectionModel model)
     {
         _view = view;
         _model = model;

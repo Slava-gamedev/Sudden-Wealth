@@ -26,8 +26,7 @@ public class GameManager : IGameManager
     {
         CurrentMoney = 1000000;
         MoneyGoal = StartingMoneyGoal;
-        GameTimer = new GameTimer();
-        GameTimer.Init(_initialTimeInMinutes);
+        GameTimer = new GameTimer(_initialTimeInMinutes,0);
         SubscribeToEvents();
         GameTimer.StartTimer();
     }

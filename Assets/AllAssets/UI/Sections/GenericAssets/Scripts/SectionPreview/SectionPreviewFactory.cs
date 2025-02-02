@@ -4,8 +4,8 @@ using Zenject;
 
 public interface ISectionPreviewFactory
 {
-    public IEmailSectionPreviewController CreateEmailSectionPreview(BaseSectionModel model);
-    public IInvestmentsSectionPreviewController CreateInvestmentsSectionPreview(BaseSectionModel model);
+    public IEmailSectionPreviewController CreateEmailSectionPreview(EmailSectionModel model);
+    public IInvestmentsSectionPreviewController CreateInvestmentsSectionPreview(InvestmentsSectionModel model);
 }
 
 public class SectionPreviewFactory : ISectionPreviewFactory
@@ -26,20 +26,18 @@ public class SectionPreviewFactory : ISectionPreviewFactory
         _gameManager = gameManager;
     }
 
-    public IEmailSectionPreviewController CreateEmailSectionPreview(BaseSectionModel model)
+    public IEmailSectionPreviewController CreateEmailSectionPreview(EmailSectionModel model)
     {
-        IEmailSectionPreviewController controller = CreateSectionPreviewController<IEmailSectionPreviewController>(model, SectionType.Email);
-        return controller;
+        return CreateSectionPreviewController<IEmailSectionPreviewController>(model, SectionType.Email);
     }
 
-    public IInvestmentsSectionPreviewController CreateInvestmentsSectionPreview(BaseSectionModel model)
+    public IInvestmentsSectionPreviewController CreateInvestmentsSectionPreview(InvestmentsSectionModel model)
     {
-
-        IInvestmentsSectionPreviewController controller = CreateSectionPreviewController<IInvestmentsSectionPreviewController>(model, SectionType.Investments);
-        return controller;
+        return CreateSectionPreviewController<IInvestmentsSectionPreviewController>(model, SectionType.Investments);
     }
 
-    private TPreviewController CreateSectionPreviewController<TPreviewController>(BaseSectionModel model, SectionType type) where TPreviewController : IBaseSectionPreviwController
+    private TPreviewController CreateSectionPreviewController<TPreviewController>(BaseSectionModel model, SectionType type)
+        where TPreviewController : IBaseSectionPreviewController
     {
         GameObject prefab = _templateProvider.GetTemplatePrefab(TemplateType.SectionPreview);
         GameObject spawnedSectionPreview = GameObject.Instantiate(prefab, _uiManager.CanvasTransform);

@@ -12,7 +12,13 @@ public class GameTimer
     private CancellationTokenSource _tokenSource;
     private DateTime _startTime;
 
-    public void Init(int minutes, int seconds = 0)
+    public GameTimer(int seconds)
+    {
+        LeftoverTime = new TimeSpan(0, 0, seconds);
+        _startTime = DateTime.Now;
+    }
+
+    public GameTimer(int minutes, int seconds)
     {
         LeftoverTime = new TimeSpan(0, minutes, seconds);
         _startTime = DateTime.Now;
@@ -31,7 +37,7 @@ public class GameTimer
         _tokenSource = null;
     }
 
-    public async UniTaskVoid RunTimer(CancellationToken token)
+    private async UniTaskVoid RunTimer(CancellationToken token)
     {
         try
         {
