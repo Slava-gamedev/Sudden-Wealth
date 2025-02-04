@@ -20,7 +20,10 @@ public abstract class BaseSectionModel : ISectionModel
 
     public void RemoveNotification()
     {
-        NotificationCount--;
+        if(NotificationCount -1 >= 0)
+        {
+            NotificationCount--;
+        }
         OnNotificationCountChanged?.Invoke(NotificationCount);
     }
 }

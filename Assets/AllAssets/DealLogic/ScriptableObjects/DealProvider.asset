@@ -17,13 +17,16 @@ MonoBehaviour:
       DealTitle: Need money quickly
       ShortDescription: Want to take loan money and will give it back with percents
       LongDescription: Hi, I want to open my cafe and I lack a bit of money to do
-        this so I would like to loan them from you
+        this so I would like to loan them from you.
       DealAuthor: John the cafe owner
+      Response: Hello, thanks for the money here is your reward
     FinancialInfo:
       DownPayment: 10000
-      SecondsToPayment: 60
+      SecondsToPayment: 20
       ProfitPercentage: 20
     WasRead: 0
+    IsScam: 0
+    CollectedRevenue: 0
   - TextInfo:
       DealTitle: Invest in local bakery
       ShortDescription: Looking for funds to expand my bakery, will return profit
@@ -32,8 +35,129 @@ MonoBehaviour:
         some extra cash and am willing to pay back with profit. Would you like to
         invest?
       DealAuthor: Martha the baker
+      Response: Thanks for investing. Here is the loan with profit.
     FinancialInfo:
       DownPayment: 15000
-      SecondsToPayment: 120
+      SecondsToPayment: 30
       ProfitPercentage: 25
     WasRead: 0
+    IsScam: 0
+    CollectedRevenue: 0
+  - TextInfo:
+      DealTitle: Invest in karaoke bar
+      ShortDescription: Need money for karaoke equipment.
+      LongDescription: Good day sir! I want to open karaoke bar soon, but I lack
+        money for some equipment. I will return them to you at a later date with
+        some additional percents. You can be sure I'm never gonna give you up.
+      DealAuthor: Shady Rick
+      Response: I gave you up.
+    FinancialInfo:
+      DownPayment: 20000
+      SecondsToPayment: 20
+      ProfitPercentage: 40
+    WasRead: 0
+    IsScam: 1
+    CollectedRevenue: 0
+  - TextInfo:
+      DealTitle: Military investment
+      ShortDescription: Drone company needs money to expand production.
+      LongDescription: Hello sire. We are small private drone company that specializes
+        on manufacturing medium range kamikaze. We have quite a demand on them right
+        now so we would like expand our production, but we lack some money for machinery.
+        We would be able to return the investments after the first produced batch
+        of drones.
+      DealAuthor: Mad Bee Company
+      Response: Thanks to your investments we expanded and became more well known.
+        We sent the agreed amount to your bank account. Thank for your services.
+    FinancialInfo:
+      DownPayment: 40000
+      SecondsToPayment: 30
+      ProfitPercentage: 25
+    WasRead: 0
+    IsScam: 0
+    CollectedRevenue: 0
+  - TextInfo:
+      DealTitle: Investments in drones
+      ShortDescription: The company need money for development.
+      LongDescription: Good day. You probably already know about us. We are the famous
+        drone company. We are in need of some additional funding in order to increase
+        our production, so we propose and offer to you. The loan that you will give
+        us will surely be returned with hefty percents.
+      DealAuthor: Mad Beeb Company
+      Response: You was beebed.
+    FinancialInfo:
+      DownPayment: 60000
+      SecondsToPayment: 30
+      ProfitPercentage: 45
+    WasRead: 0
+    IsScam: 1
+    CollectedRevenue: 0
+  - TextInfo:
+      DealTitle: Hefty Returns on Investment.
+      ShortDescription: Invest now and gain hefty profits.
+      LongDescription: "This is your chance to grow your wealth safely. By investing
+        with us, you\u2019ll get regular returns every month. Our approach has been
+        proven to be effective, and we\u2019re here to help your money work for you.
+        Don\u2019t miss out on this opportunity!"
+      DealAuthor: WealthMasters
+      Response: You was scammed, but don't be sad. It's said that the price on the
+        mammoth tusk is on the rise again!
+    FinancialInfo:
+      DownPayment: 50000
+      SecondsToPayment: 30
+      ProfitPercentage: 45
+    WasRead: 0
+    IsScam: 1
+    CollectedRevenue: 0
+  - TextInfo:
+      DealTitle: Lending to Small Businesses for Steady Returns
+      ShortDescription: Provide funding to businesses and earn profit from loans.
+      LongDescription: Small businesses often need short-term capital to grow. By
+        lending through our platform, you can provide funding to vetted businesses
+        and receive interest on your loan. Borrowers repay in structured installments,
+        giving you a steady source of income. The first proposed loan will be for
+        local restaurant.
+      DealAuthor: GrowthFund Network
+      Response: Thanks for participating. The profit was sent to your account.
+    FinancialInfo:
+      DownPayment: 40000
+      SecondsToPayment: 40
+      ProfitPercentage: 15
+    WasRead: 0
+    IsScam: 0
+    CollectedRevenue: 0
+  - TextInfo:
+      DealTitle: Loans with Quick Returns
+      ShortDescription: Lend funds for short-term projects and receive profit within
+        short time.
+      LongDescription: "Our system allows investors to provide funding for short-term
+        business needs, promising quick and reliable returns. The process is simple\u2014fund
+        a loan, and as soon as the borrower completes their project, you receive
+        your principal and interest. No long-term commitments."
+      DealAuthor: ProfitMax Lending
+      Response: Your loan has been processed. And thats it. Live with it.
+    FinancialInfo:
+      DownPayment: 45000
+      SecondsToPayment: 15
+      ProfitPercentage: 25
+    WasRead: 0
+    IsScam: 1
+    CollectedRevenue: 0
+  - TextInfo:
+      DealTitle: Financial Assistant of the Future
+      ShortDescription: Early investor opportunity in a revolutionary personal finance
+        AI.
+      LongDescription: "This startup is creating an AI assistant that automatically
+        manages user finances\u2014handling budgeting, investments, and even predicting
+        market trends. Early investors receive a share in the company before public
+        funding opens. With rapid AI advancements, this technology is positioned
+        to transform personal finance forever."
+      DealAuthor: SmartWealth AI
+      Response: Goddamn, you really do need a financial assistant.
+    FinancialInfo:
+      DownPayment: 70000
+      SecondsToPayment: 40
+      ProfitPercentage: 20
+    WasRead: 0
+    IsScam: 1
+    CollectedRevenue: 0

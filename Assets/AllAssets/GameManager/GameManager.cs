@@ -20,7 +20,7 @@ public class GameManager : IGameManager
     public GameTimer GameTimer { get; private set; }
     private const int StartingMoneyGoal = 1200000;
 
-    private const int _initialTimeInMinutes = 30;
+    private const int _initialTimeInMinutes = 5;
 
     public void Init()
     {

@@ -17,7 +17,7 @@ public class DealGenerator : IDealGenerator
 {
     public event Action<Deal> OnDealGenerated;
     private readonly DealProvider _dealProvider;
-    private const int _interval = 20000;
+    private const int _interval = 25000;
     private List<Deal> _AllDeals;
     private CancellationTokenSource _tokenSource;
 

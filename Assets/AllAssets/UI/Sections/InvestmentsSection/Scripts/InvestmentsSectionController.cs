@@ -1,3 +1,5 @@
+using System;
+
 public interface IInvestmentsSectionController : ISectionController<InvestmentsSectionModel>
 {
     public void TransferDeal(Deal deal);

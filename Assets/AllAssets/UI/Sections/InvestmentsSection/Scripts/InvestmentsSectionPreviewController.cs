@@ -1,3 +1,5 @@
+using UnityEngine;
+
 public interface IInvestmentsSectionPreviewController : IBaseSectionPreviewController
 {
 }
@@ -5,6 +7,8 @@ public interface IInvestmentsSectionPreviewController : IBaseSectionPreviewContr
 public class InvestmentsSectionPreviewController : BaseSectionPreviewController<InvestmentsSectionModel>, IInvestmentsSectionPreviewController
 {
     private InvestmentsContent _currentContent;
+    private Deal _currentDeal;
+
     public InvestmentsSectionPreviewController(IUIManager uIManager, ISectionContentFactory contentFactory,
         IDealOptionFactory dealOptionFactory, IGameManager gameManager)
         : base(uIManager, contentFactory, dealOptionFactory, gameManager)
@@ -13,27 +17,45 @@ public class InvestmentsSectionPreviewController : BaseSectionPreviewController<
 
     protected override void OpenContent(Deal deal, DealOptionView optionView)
     {
+        UnsubscribeFromContentEvents();
+
+        _currentDeal = deal;
+
         if (_currentContent == null)
         {
             _currentContent = _contentFactory.CreateInvestmentsContent(_view.GetContentParent());
         }
-        int expectedRevenueNumber = CalculateDealRevenue(deal);
 
-        string downpayment = "Downpayment: " + deal.FinancialInfo.DownPayment;
-        string expectedRevenue = "Expected revenue: " + (expectedRevenueNumber);
-        string timeTillProfit = "Time till revenue: " + deal.FinancialInfo.SecondsToPayment;
-        string author = "Author: " + deal.TextInfo.DealAuthor;
-
+        SetContentText();
+        TryGetRevenue();
         MarkDealAsRead(deal, optionView);
-        _currentContent.SetTitleText(deal.TextInfo.DealTitle);
-        _currentContent.SetDownpaymentText(downpayment);
-        _currentContent.SetRevenueText(expectedRevenue);
-        _currentContent.SetRemainingTimeText(timeTillProfit);
-        _currentContent.SetAuthorText(author);
+        SubscribeToContentEvents();
     }
 
     protected override void Release()
     {
+        UnsubscribeFromContentEvents();
+        UnsubscribeFromEvents();
+    }
+
+    protected override void SubscribeToContentEvents()
+    {
+        if (_currentDeal != null)
+        {
+            GameTimer timer = _model.GetCorrespondingTimer(_currentDeal);
+            timer.OnTimeChanged += UpdateTimeTillRevenueText;
+            timer.OnTimerEnd += OnTimerEnd;
+        }
+    }
+
+    protected override void UnsubscribeFromContentEvents()
+    {
+        if (_currentDeal != null)
+        {
+            GameTimer timer = _model.GetCorrespondingTimer(_currentDeal);
+            timer.OnTimeChanged -= UpdateTimeTillRevenueText;
+            timer.OnTimerEnd -= OnTimerEnd;
+        }
     }
 
     private int CalculateDealRevenue(Deal deal)
@@ -47,7 +69,61 @@ public class InvestmentsSectionPreviewController : BaseSectionPreviewController<
     private void UpdateTimeTillRevenueText(int minutes, int seconds)
     {
         string formattedTime = string.Format("{0:D2}:{1:D2}", minutes, seconds);
-        string remainingTime = "Time till revenue: " + formattedTime;
+        string remainingTime = "Time left: " + formattedTime;
         _currentContent.SetRemainingTimeText(remainingTime);
+    }
+
+    private void SetContentText()
+    {
+        int expectedRevenueNumber = CalculateDealRevenue(_currentDeal);
+
+        string responseHeaderText = "Response: ";
+        string downpayment = "Downpayment: " + _currentDeal.FinancialInfo.DownPayment;
+        string expectedRevenue = "Revenue: " + (expectedRevenueNumber);
+        string timeTillProfit = "Time left: " + _currentDeal.FinancialInfo.SecondsToPayment;
+        string author = "Author: " + _currentDeal.TextInfo.DealAuthor;
+        string response = responseHeaderText + _currentDeal.TextInfo.Response;
+        string title = _currentDeal.TextInfo.DealTitle;
+
+        _currentContent.SetTitleText(title);
+        _currentContent.SetDownpaymentText(downpayment);
+        _currentContent.SetRevenueText(expectedRevenue);
+        _currentContent.SetRemainingTimeText(timeTillProfit);
+        _currentContent.SetAuthorText(author);
+
+        if (_currentDeal.FinancialInfo.SecondsToPayment == 0)
+        {
+            _currentContent.SetResponseText(response);
+        }
+        else
+        {
+            _currentContent.SetResponseText(responseHeaderText);
+        }
+    }
+
+    private void OnTimerEnd()
+    {
+        int expectedRevenue = CalculateDealRevenue(_currentDeal);
+        if (!_currentDeal.IsScam)
+        {
+            _gameManager.IncreaseMoney(expectedRevenue);
+        }
+
+        string response = "Response: " + _currentDeal.TextInfo.Response;
+        _currentContent.SetResponseText(response);
+    }
+
+    private void TryGetRevenue()
+    {
+        int expectedRevenue= CalculateDealRevenue(_currentDeal);
+        bool collectedMoney = _currentDeal.CollectedRevenue;
+        int timeLeft = _currentDeal.FinancialInfo.SecondsToPayment;
+        bool isScam = _currentDeal.IsScam;
+
+        if (timeLeft == 0 && !collectedMoney && !isScam)
+        {
+            _currentDeal.CollectedRevenue = true;
+            _gameManager.IncreaseMoney(expectedRevenue);
+        }
     }
 }

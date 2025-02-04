@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -21,9 +22,10 @@ public class InvestmentsSectionModel : BaseSectionModel
     public override void AddDeal(Deal deal)
     {
         GameTimer timer = new GameTimer(deal.FinancialInfo.SecondsToPayment);
+        Action action = () => { OnEndTimer(deal, timer); };
+        timer.OnTimerEnd += action;
         timer.StartTimer();
         _dictionary.Add(deal, timer);
-        AddNotification();
     }
 
     public override void RemoveDeal(Deal deal)
@@ -35,5 +37,15 @@ public class InvestmentsSectionModel : BaseSectionModel
     {
         _dictionary.TryGetValue(deal, out var timer);
         return timer;
+    }
+
+    private void OnEndTimer(Deal deal, GameTimer timer)
+    {
+        timer.OnTimerEnd = null;
+        timer.OnTimeChanged = null;
+
+        deal.WasRead = false;
+        deal.FinancialInfo.SecondsToPayment = 0;
+        AddNotification();
     }
 }

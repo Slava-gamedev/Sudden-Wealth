@@ -29,13 +29,8 @@ public abstract class BaseSectionPreviewController<TModel> : IBaseSectionPreview
 
     public void Init(ISectionPreviewView view, BaseSectionModel model)
     {
-        ConcreteInit(view, (TModel)model);
-    }
-
-    protected virtual void ConcreteInit(ISectionPreviewView view, TModel model)
-    {
         _view = view;
-        _model = model;
+        _model = (TModel)model;
 
         _dealOptions = new List<DealOptionView>();
         CreateDealOptions();
@@ -60,6 +55,7 @@ public abstract class BaseSectionPreviewController<TModel> : IBaseSectionPreview
         _view.OnExitClick += OnExitButtonClick;
 
         _gameManager.GameTimer.OnTimeChanged += UpdateTimePreviewText;
+        _gameManager.OnMoneyChange += UpdateMoneyPreviewText;
     }
 
     protected virtual void UnsubscribeFromEvents()
@@ -70,6 +66,7 @@ public abstract class BaseSectionPreviewController<TModel> : IBaseSectionPreview
         }
         _view.OnExitClick -= OnExitButtonClick;
         _gameManager.GameTimer.OnTimeChanged -= UpdateTimePreviewText;
+        _gameManager.OnMoneyChange -= UpdateMoneyPreviewText;
     }
 
     protected void AddDealOption(Deal deal)
@@ -102,6 +99,12 @@ public abstract class BaseSectionPreviewController<TModel> : IBaseSectionPreview
     {
         string formattedTime = string.Format("{0:D2}:{1:D2}", minutes, seconds);
         _view.SetTimeText(formattedTime);
+    }
+
+    protected void UpdateMoneyPreviewText(int money)
+    {
+        string formattedMoney = money + "$";
+        _view.SetMoneyText(formattedMoney);
     }
 
     protected void MarkDealAsRead(Deal deal, DealOptionView optionView)

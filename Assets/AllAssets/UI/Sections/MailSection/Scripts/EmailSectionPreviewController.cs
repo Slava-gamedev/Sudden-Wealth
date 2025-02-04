@@ -1,11 +1,10 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public interface IEmailSectionPreviewController : IBaseSectionPreviewController
 {
 }
 
-public class EmailSectionPreviewController : BaseSectionPreviewController<EmailSectionModel> , IEmailSectionPreviewController
+public class EmailSectionPreviewController : BaseSectionPreviewController<EmailSectionModel>, IEmailSectionPreviewController
 {
     private readonly IDealGenerator _dealGenerator;
     private readonly ISectionManager _sectionManager;
@@ -16,7 +15,7 @@ public class EmailSectionPreviewController : BaseSectionPreviewController<EmailS
     public EmailSectionPreviewController(IUIManager uIManager, ISectionContentFactory contentFactory,
         IDealOptionFactory dealOptionFactory, IGameManager gameManager, IDealGenerator dealGenerator,
         ISectionManager sectionManager)
-        : base (uIManager, contentFactory, dealOptionFactory, gameManager)
+        : base(uIManager, contentFactory, dealOptionFactory, gameManager)
     {
         _dealGenerator = dealGenerator;
         _sectionManager = sectionManager;
@@ -49,8 +48,6 @@ public class EmailSectionPreviewController : BaseSectionPreviewController<EmailS
         SubscribeToContentEvents();
     }
 
-    
-
     protected override void SubscribeToEvents()
     {
         base.SubscribeToEvents();
@@ -72,6 +69,7 @@ public class EmailSectionPreviewController : BaseSectionPreviewController<EmailS
     private void OnAcceptedDeal()
     {
         _currentDeal.WasRead = false;
+        _gameManager.ReduceMoney(_currentDeal.FinancialInfo.DownPayment);
         _sectionManager.TransferDealToInvestments(_currentDeal);
         EraseDeal();
     }

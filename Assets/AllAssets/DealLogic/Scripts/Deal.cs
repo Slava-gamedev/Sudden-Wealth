@@ -25,6 +25,7 @@ public class Deal
     public DealFinancialInfo FinancialInfo;
     public bool WasRead;
     public bool IsScam;
+    public bool CollectedRevenue;
 
     public Deal()
     {
@@ -43,8 +44,9 @@ public class Deal
         this.TextInfo.ShortDescription = deal.TextInfo.ShortDescription;
         this.TextInfo.DealAuthor = deal.TextInfo.DealAuthor;    
         this.TextInfo.LongDescription = deal.TextInfo.LongDescription;
-        this.TextInfo.Response = deal.TextInfo.LongDescription;
+        this.TextInfo.Response = deal.TextInfo.Response;
         this.WasRead = deal.WasRead;
         this.IsScam = deal.IsScam;
+        this.CollectedRevenue = deal.CollectedRevenue;
     }
 }

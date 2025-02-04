@@ -8,7 +8,7 @@ public class GameTimer
     public Action<int, int> OnTimeChanged;
     public Action OnTimerEnd;
     public TimeSpan LeftoverTime { get; private set; }
-    private const int _updateInterval = 1000;
+    private const int _updateMilisecondsInterval = 1000;
     private CancellationTokenSource _tokenSource;
     private DateTime _startTime;
 
@@ -46,7 +46,7 @@ public class GameTimer
                 token.ThrowIfCancellationRequested();
                 HandleTimerTime();
 
-                await UniTask.Delay(_updateInterval, cancellationToken: token);
+                await UniTask.Delay(_updateMilisecondsInterval, cancellationToken: token);
             }
         }
         catch (OperationCanceledException)
