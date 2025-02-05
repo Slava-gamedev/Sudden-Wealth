@@ -47,7 +47,7 @@ public class InvestmentsSectionModel : BaseSectionModel
 
         deal.FinancialInfo.SecondsToPayment = 0;
 
-        if (deal.WasRead)
+        if (deal.WasRead && !deal.CollectedRevenue)
         {
             deal.WasRead = false;
             AddNotification();
