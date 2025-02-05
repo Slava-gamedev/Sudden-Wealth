@@ -21,7 +21,7 @@ MonoBehaviour:
       DealAuthor: John the cafe owner
       Response: Hello, thanks for the money here is your reward
     FinancialInfo:
-      DownPayment: 10000
+      DownPayment: 80000
       SecondsToPayment: 20
       ProfitPercentage: 20
     WasRead: 0
@@ -37,7 +37,7 @@ MonoBehaviour:
       DealAuthor: Martha the baker
       Response: Thanks for investing. Here is the loan with profit.
     FinancialInfo:
-      DownPayment: 15000
+      DownPayment: 95000
       SecondsToPayment: 30
       ProfitPercentage: 25
     WasRead: 0
@@ -52,7 +52,7 @@ MonoBehaviour:
       DealAuthor: Shady Rick
       Response: I gave you up.
     FinancialInfo:
-      DownPayment: 20000
+      DownPayment: 100000
       SecondsToPayment: 20
       ProfitPercentage: 40
     WasRead: 0
@@ -70,7 +70,7 @@ MonoBehaviour:
       Response: Thanks to your investments we expanded and became more well known.
         We sent the agreed amount to your bank account. Thank for your services.
     FinancialInfo:
-      DownPayment: 40000
+      DownPayment: 120000
       SecondsToPayment: 30
       ProfitPercentage: 25
     WasRead: 0
@@ -86,7 +86,7 @@ MonoBehaviour:
       DealAuthor: Mad Beeb Company
       Response: You was beebed.
     FinancialInfo:
-      DownPayment: 60000
+      DownPayment: 160000
       SecondsToPayment: 30
       ProfitPercentage: 45
     WasRead: 0
@@ -103,7 +103,7 @@ MonoBehaviour:
       Response: You was scammed, but don't be sad. It's said that the price on the
         mammoth tusk is on the rise again!
     FinancialInfo:
-      DownPayment: 50000
+      DownPayment: 110000
       SecondsToPayment: 30
       ProfitPercentage: 45
     WasRead: 0
@@ -120,7 +120,7 @@ MonoBehaviour:
       DealAuthor: GrowthFund Network
       Response: Thanks for participating. The profit was sent to your account.
     FinancialInfo:
-      DownPayment: 40000
+      DownPayment: 100000
       SecondsToPayment: 40
       ProfitPercentage: 15
     WasRead: 0
@@ -137,7 +137,7 @@ MonoBehaviour:
       DealAuthor: ProfitMax Lending
       Response: Your loan has been processed. And thats it. Live with it.
     FinancialInfo:
-      DownPayment: 45000
+      DownPayment: 95000
       SecondsToPayment: 15
       ProfitPercentage: 25
     WasRead: 0
@@ -155,7 +155,7 @@ MonoBehaviour:
       DealAuthor: SmartWealth AI
       Response: Goddamn, you really do need a financial assistant.
     FinancialInfo:
-      DownPayment: 70000
+      DownPayment: 170000
       SecondsToPayment: 40
       ProfitPercentage: 20
     WasRead: 0

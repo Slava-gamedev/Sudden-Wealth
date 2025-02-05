@@ -68,10 +68,13 @@ public class EmailSectionPreviewController : BaseSectionPreviewController<EmailS
 
     private void OnAcceptedDeal()
     {
-        _currentDeal.WasRead = false;
-        _gameManager.ReduceMoney(_currentDeal.FinancialInfo.DownPayment);
-        _sectionManager.TransferDealToInvestments(_currentDeal);
-        EraseDeal();
+        if (CanAffordDeal(_currentDeal))
+        {
+            _currentDeal.WasRead = false;
+            _gameManager.ReduceMoney(_currentDeal.FinancialInfo.DownPayment);
+            _sectionManager.TransferDealToInvestments(_currentDeal);
+            EraseDeal();
+        }
     }
 
     private void OnDeclinedDeal()
@@ -102,5 +105,19 @@ public class EmailSectionPreviewController : BaseSectionPreviewController<EmailS
         GameObject.Destroy(_currentContent.gameObject);
         GameObject.Destroy(_currentOptionView.gameObject);
         _model.RemoveDeal(_currentDeal);
+    }
+
+    private bool CanAffordDeal(Deal deal)
+    {
+        int downPayment= deal.FinancialInfo.DownPayment;
+
+        if(downPayment > _gameManager.CurrentMoney)
+        {
+            return false;
+        }
+        else
+        {
+            return true;
+        }
     }
 }

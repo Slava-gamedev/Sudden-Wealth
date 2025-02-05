@@ -21,11 +21,13 @@ public class DealFinancialInfo
 [Serializable]
 public class Deal
 {
+    public bool WasRead { get; set; }
+    public bool CollectedRevenue { get; set; }
+
     public DealTextInfo TextInfo;
     public DealFinancialInfo FinancialInfo;
-    public bool WasRead;
     public bool IsScam;
-    public bool CollectedRevenue;
+    
 
     public Deal()
     {

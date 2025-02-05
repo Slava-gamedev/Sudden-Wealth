@@ -26,6 +26,7 @@ public class InvestmentsSectionModel : BaseSectionModel
         timer.OnTimerEnd += action;
         timer.StartTimer();
         _dictionary.Add(deal, timer);
+        AddNotification();
     }
 
     public override void RemoveDeal(Deal deal)
@@ -44,8 +45,12 @@ public class InvestmentsSectionModel : BaseSectionModel
         timer.OnTimerEnd = null;
         timer.OnTimeChanged = null;
 
-        deal.WasRead = false;
         deal.FinancialInfo.SecondsToPayment = 0;
-        AddNotification();
+
+        if (deal.WasRead)
+        {
+            deal.WasRead = false;
+            AddNotification();
+        }
     }
 }

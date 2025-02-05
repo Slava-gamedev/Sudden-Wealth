@@ -106,6 +106,7 @@ public class InvestmentsSectionPreviewController : BaseSectionPreviewController<
         int expectedRevenue = CalculateDealRevenue(_currentDeal);
         if (!_currentDeal.IsScam)
         {
+            _currentDeal.CollectedRevenue = true;
             _gameManager.IncreaseMoney(expectedRevenue);
         }
 
