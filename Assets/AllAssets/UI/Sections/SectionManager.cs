@@ -4,6 +4,7 @@ public interface ISectionManager
 {
     public void Init(Transform parent);
     public void TransferDealToInvestments(Deal deal);
+    public void StopCurrentInvestments();
 }
 
 public class SectionManager : ISectionManager
@@ -27,5 +28,10 @@ public class SectionManager : ISectionManager
     public void TransferDealToInvestments(Deal deal)
     {
         _investmentsSectionController.TransferDeal(deal);
+    }
+
+    public void StopCurrentInvestments()
+    {
+        _investmentsSectionController.StopTimers();
     }
 }

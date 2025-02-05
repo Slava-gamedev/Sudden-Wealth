@@ -18,9 +18,14 @@ public class GameManager : IGameManager
     public int MoneyGoal { get; private set; }
     public int CurrentMoney { get; private set; }
     public GameTimer GameTimer { get; private set; }
-    private const int StartingMoneyGoal = 1200000;
-
+    private const int StartingMoneyGoal = 1500000;
     private const int _initialTimeInMinutes = 5;
+    private readonly ISectionManager _sectionManager;
+
+    public GameManager(ISectionManager sectionManager)
+    {
+        _sectionManager = sectionManager;
+    }
 
     public void Init()
     {
@@ -51,12 +56,12 @@ public class GameManager : IGameManager
     
     private void OnTimerEnd()
     {
+        _sectionManager.StopCurrentInvestments();
         if(CurrentMoney < MoneyGoal)
         {
             OnLose();
         }
     }
-
 
     private void CheckMoneyChange(int money)
     {

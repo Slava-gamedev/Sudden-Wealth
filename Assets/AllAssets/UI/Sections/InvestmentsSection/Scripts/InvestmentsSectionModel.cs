@@ -40,6 +40,16 @@ public class InvestmentsSectionModel : BaseSectionModel
         return timer;
     }
 
+    public void StopAllTimers()
+    {
+        List<GameTimer> allTimers = _dictionary.Values.ToList();
+
+        foreach (var timer in allTimers)
+        {
+            timer.StopTimer();
+        }
+    }
+
     private void OnEndTimer(Deal deal, GameTimer timer)
     {
         timer.OnTimerEnd = null;

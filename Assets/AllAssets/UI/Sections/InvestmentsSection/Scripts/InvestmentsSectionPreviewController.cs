@@ -60,7 +60,7 @@ public class InvestmentsSectionPreviewController : BaseSectionPreviewController<
 
     private int CalculateDealRevenue(Deal deal)
     {
-        float multiplier = deal.FinancialInfo.ProfitPercentage / 100f;
+        double multiplier = deal.FinancialInfo.ProfitPercentage / 100d;
         int addition = (int)(deal.FinancialInfo.DownPayment * multiplier);
         int expectedRevenueNumber = deal.FinancialInfo.DownPayment + addition;
         return expectedRevenueNumber;
@@ -75,11 +75,11 @@ public class InvestmentsSectionPreviewController : BaseSectionPreviewController<
 
     private void SetContentText()
     {
-        int expectedRevenueNumber = CalculateDealRevenue(_currentDeal);
+        int currentRevenue = GetCurrentRevenueNumber(_currentDeal);
 
         string responseHeaderText = "Response: ";
         string downpayment = "Downpayment: " + _currentDeal.FinancialInfo.DownPayment;
-        string expectedRevenue = "Revenue: " + (expectedRevenueNumber);
+        string expectedRevenue = "Revenue: " + (currentRevenue);
         string timeTillProfit = "Time left: " + _currentDeal.FinancialInfo.SecondsToPayment;
         string author = "Author: " + _currentDeal.TextInfo.DealAuthor;
         string response = responseHeaderText + _currentDeal.TextInfo.Response;
@@ -101,6 +101,16 @@ public class InvestmentsSectionPreviewController : BaseSectionPreviewController<
         }
     }
 
+    private int GetCurrentRevenueNumber(Deal deal)
+    {
+        int expectedRevenue = CalculateDealRevenue(deal);
+        int time = deal.FinancialInfo.SecondsToPayment;
+        bool isScam = deal.IsScam;
+        int downpayment = deal.FinancialInfo.DownPayment;
+        int realRevenue = (time == 0 && isScam) ? -downpayment : expectedRevenue;
+        return realRevenue;
+    }
+
     private void OnTimerEnd()
     {
         int expectedRevenue = CalculateDealRevenue(_currentDeal);
@@ -109,9 +119,16 @@ public class InvestmentsSectionPreviewController : BaseSectionPreviewController<
             _currentDeal.CollectedRevenue = true;
             _gameManager.IncreaseMoney(expectedRevenue);
         }
-
+        else
+        {
+            string realRevenue = "Revenue: " + (-_currentDeal.FinancialInfo.DownPayment);
+            _currentContent.SetRevenueText(realRevenue);
+        }
         string response = "Response: " + _currentDeal.TextInfo.Response;
         _currentContent.SetResponseText(response);
+
+        _model.RemoveNotification();
+        _currentDeal.WasRead = true;
     }
 
     private void TryGetRevenue()

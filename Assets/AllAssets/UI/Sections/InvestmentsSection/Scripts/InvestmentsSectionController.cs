@@ -3,6 +3,7 @@ using System;
 public interface IInvestmentsSectionController : ISectionController<InvestmentsSectionModel>
 {
     public void TransferDeal(Deal deal);
+    public void StopTimers();
 }
 
 public class InvestmentsSectionController : IInvestmentsSectionController
@@ -35,5 +36,10 @@ public class InvestmentsSectionController : IInvestmentsSectionController
     public void TransferDeal(Deal deal)
     {
         _model.AddDeal(deal);
+    }
+
+    public void StopTimers()
+    {
+        _model.StopAllTimers();
     }
 }
